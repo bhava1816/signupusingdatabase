@@ -19,11 +19,16 @@ app.post("/mydetails", async (req, res) => {
       password: req.body.password,
       mobileNumber: req.body.mobileNumber
     });
-
-    await userobject.save(); 
+  if(req.body.firstName && req.body.lastName && req.body.email && req.body.password && req.body.mobileNumber){
+  await userobject.save(); 
     console.log(" Data inserted successfully");
 
     res.json({ status: "success", msg: "Data inserted successfully" });
+  }
+  else{
+    console.log("insert data fully")
+  }
+    
   } catch (err) {
     console.log(" Error inserting data:", err);
     res.status(500).json({ status: "error", msg: "Database insert failed" });
